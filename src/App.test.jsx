@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import App from './App';
 
 test('reveals the selected section from the navigation', () => {
@@ -70,8 +70,25 @@ test('swiping moves the current section over the adjacent section and wraps', ()
   expect(container.querySelector('.section-1').getAttribute('aria-hidden')).toBe('false');
 
   swipe(180, 250);
-  expect(container.querySelector('.section-3').getAttribute('aria-hidden')).toBe('false');
+  expect(container.querySelector('.section-4').getAttribute('aria-hidden')).toBe('false');
 
   swipe(250, 180);
   expect(container.querySelector('.section-1').getAttribute('aria-hidden')).toBe('false');
+});
+
+test('opens the selected project gallery in a modal and closes it', () => {
+  render(<App />);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Projects' }));
+  fireEvent.click(screen.getByRole('button', { name: 'View Northstar Commerce project' }));
+
+  const dialog = screen.getByRole('dialog', { name: 'Northstar Commerce project gallery' });
+  expect(dialog).toBeDefined();
+  expect(within(dialog).getAllByRole('img')).toHaveLength(3);
+  expect(
+    within(dialog).getByRole('img', { name: 'Customer completing an online purchase' }),
+  ).toBeDefined();
+
+  fireEvent.click(screen.getByRole('button', { name: 'Close project gallery' }));
+  expect(screen.queryByRole('dialog')).toBeNull();
 });

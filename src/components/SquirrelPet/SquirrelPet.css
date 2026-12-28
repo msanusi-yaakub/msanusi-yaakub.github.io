@@ -1,0 +1,61 @@
+/*
+ * Sprite sheet: six 128x128 frames in one horizontal row.
+ * Keep image-rendering: pixelated for crisp pixel-art edges.
+ */
+.squirrel-pet {
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  bottom: 0;
+  width: var(--squirrel-size, 96px);
+  height: var(--squirrel-size, 96px);
+  pointer-events: none;
+  overflow: visible;
+  animation: squirrel-pet-travel var(--travel-duration, 18s) linear infinite;
+  will-change: transform;
+}
+
+.squirrel-pet__sprite {
+  width: 100%;
+  height: 100%;
+  background-image: url("/squirrel-spritesheet.png");
+  background-repeat: no-repeat;
+  background-size: 600% 100%;
+  image-rendering: pixelated;
+  animation: squirrel-pet-frames 0.9s steps(6, end) infinite;
+  transform-origin: center bottom;
+}
+
+.squirrel-pet__sprite.is-jumping {
+  animation:
+    squirrel-pet-frames 0.9s steps(6, end) infinite,
+    squirrel-pet-jump 720ms ease-out;
+}
+
+@keyframes squirrel-pet-frames {
+  from { background-position: 0 0; }
+  to   { background-position: 100% 0; }
+}
+
+@keyframes squirrel-pet-travel {
+  from { transform: translateX(-110%); }
+  to   { transform: translateX(100vw); }
+}
+
+@keyframes squirrel-pet-jump {
+  0%   { transform: translateY(0) scaleX(1); }
+  35%  { transform: translateY(-65px) scaleX(1); }
+  70%  { transform: translateY(-35px) scaleX(1); }
+  100% { transform: translateY(0) scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .squirrel-pet,
+  .squirrel-pet__sprite,
+  .squirrel-pet__sprite.is-jumping {
+    animation: none !important;
+  }
+  .squirrel-pet {
+    transform: translateX(20vw);
+  }
+}

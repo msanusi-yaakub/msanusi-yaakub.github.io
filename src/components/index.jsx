@@ -1,0 +1,1 @@
+export { default as SquirrelPet } from "./SquirrelPet/SquirrelPet";

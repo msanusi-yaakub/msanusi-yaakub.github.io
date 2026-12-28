@@ -101,6 +101,12 @@
     linear-gradient(135deg, #123f43, #206d67);
 }
 
+.section-4 {
+  background:
+    radial-gradient(ellipse at 25% 30%, rgb(249 184 121 / 22%), transparent 38%),
+    linear-gradient(135deg, #252c44, #3e4c67);
+}
+
 .section-content {
   max-height: 100%;
   max-width: 64rem;
@@ -267,6 +273,165 @@
   padding: 0.4rem 0.7rem;
 }
 
+.project-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.project-card {
+  background: rgb(255 255 255 / 7%);
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 1rem;
+  color: #fff;
+  cursor: pointer;
+  overflow: hidden;
+  padding: 0;
+  position: relative;
+  text-align: left;
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease,
+    background-color 180ms ease;
+}
+
+.project-card:hover,
+.project-card:focus-visible {
+  background: rgb(255 255 255 / 12%);
+  border-color: rgb(255 255 255 / 55%);
+  transform: translateY(-4px);
+}
+
+.project-card:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.project-thumbnail {
+  aspect-ratio: 1.65;
+  display: block;
+  object-fit: cover;
+  width: 100%;
+}
+
+.project-card-copy {
+  display: grid;
+  gap: 0.55rem;
+  padding: 1.1rem 1.2rem 1.3rem;
+}
+
+.project-card-title {
+  font-size: 1.1rem;
+  font-weight: 650;
+  padding-right: 1rem;
+}
+
+.project-card-description {
+  color: rgb(255 255 255 / 75%);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.project-card-arrow {
+  color: rgb(255 255 255 / 75%);
+  font-size: 1.1rem;
+  position: absolute;
+  right: 1rem;
+  top: 1rem;
+}
+
+.project-modal {
+  align-items: center;
+  background: rgb(8 13 22 / 82%);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: clamp(1rem, 4vw, 3rem);
+  position: fixed;
+  z-index: 5;
+}
+
+.project-modal-content {
+  background: #192437;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 1.25rem;
+  box-shadow: 0 1.5rem 5rem rgb(0 0 0 / 40%);
+  color: #fff;
+  max-height: 100%;
+  max-width: 64rem;
+  overflow-y: auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  width: 100%;
+}
+
+.project-modal-heading {
+  align-items: flex-start;
+  display: flex;
+  gap: 1.5rem;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.project-modal-heading h2 {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+
+.project-modal-heading p:last-child {
+  color: rgb(255 255 255 / 76%);
+  line-height: 1.55;
+  margin: 0.6rem 0 0;
+  max-width: 42rem;
+}
+
+.project-modal-close {
+  align-items: center;
+  background: rgb(255 255 255 / 10%);
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 50%;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  flex: 0 0 auto;
+  font: inherit;
+  font-size: 1.65rem;
+  height: 2.75rem;
+  justify-content: center;
+  line-height: 1;
+  width: 2.75rem;
+}
+
+.project-modal-close:hover,
+.project-modal-close:focus-visible {
+  background: #fff;
+  color: #172235;
+}
+
+.project-modal-close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.project-gallery {
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.project-gallery img {
+  aspect-ratio: 1.55;
+  background: rgb(255 255 255 / 8%);
+  border-radius: 0.75rem;
+  display: block;
+  object-fit: cover;
+  width: 100%;
+}
+
+.project-gallery img:first-child {
+  grid-column: 1 / -1;
+}
+
 .section-index {
   bottom: clamp(1.5rem, 5vw, 3.5rem);
   color: rgb(255 255 255 / 55%);
@@ -310,6 +475,26 @@
 
   .skill-groups {
     grid-template-columns: 1fr;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-thumbnail {
+    aspect-ratio: 1.9;
+  }
+
+  .project-card-arrow {
+    top: 1rem;
+  }
+
+  .project-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .project-gallery img:first-child {
+    grid-column: auto;
   }
 }
 
